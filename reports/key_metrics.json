@@ -1,0 +1,13 @@
+{
+  "applicants": 246009,
+  "defaults": 19876,
+  "default_rate": 0.0807937920970371,
+  "median_income": 146250.0,
+  "median_credit": 514777.5,
+  "median_payment_to_income": 0.16278333961963654,
+  "top_driver": "EXT_SOURCE_MEAN",
+  "top_driver_auc": 0.28430068492889404,
+  "riskiest_20pct_default_capture": 0.46118606524365685,
+  "riskiest_decile_rate": 0.22811940784122337,
+  "safest_decile_rate": 0.02045713356108671
+}
