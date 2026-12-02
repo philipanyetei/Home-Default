@@ -18,8 +18,52 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from home_default import analysis as A  # noqa: E402
 from home_default.config import DATA_PROCESSED, REPORTS, TARGET  # noqa: E402
-from home_default.theme import (AXIS, BLUE, INK, INK_2, MUTED, ORANGE, ORDINAL_BLUE,  # noqa: E402
-                                SURFACE, label, plotly_template)
+from home_default.theme import label  # noqa: E402
+
+# --- Dashboard palette & type, sampled from the reference "Customer Analysis" template ---------------
+FONT = '"Segoe UI", "Segoe UI Web", system-ui, sans-serif'
+SURFACE = "#FFFFFF"        # card
+PAGE_FROM = "#CFD2E3"      # page gradient (left)
+PAGE_TO = "#F2F3F8"        # page gradient (right)
+TITLE = "#262F4B"          # page title (navy)
+INK = "#252423"            # section titles / body text
+INK_2 = "#737576"          # secondary text, axis ticks
+KPI_LABEL = "#B4BFC6"      # tile label
+KPI_VALUE = "#455D6A"      # tile value (slate)
+FILTER_LABEL = "#BEC9D1"
+FILTER_TEXT = "#5E5F62"
+FILTER_BORDER = "#EBECED"
+AXIS = "#D9D9DB"           # rules / axis lines
+GRID = "#EAEBEF"           # gridlines / bar tracks
+TAB_ACTIVE = "#333333"
+GOOD = "#3FA28A"           # delta better
+BAD = "#D9605F"            # delta worse
+ORANGE = "#454291"         # indigo - emphasis series (defaulted / riskier / above average)
+BLUE = "#466980"           # steel blue - primary single series (repaid / safer)
+MUTED = "#BAD0DD"          # light blue - context bars
+LAVENDER = "#B3AAC5"
+ORDINAL_BLUE = ["#BAD0DD", "#B7C2D6", "#B5B5CE", "#B3AAC5", "#9E96BC", "#8A83B3", "#7570A9", "#615DA0",
+                "#534F98", "#454291"]   # light blue -> lavender -> indigo
+
+
+def _rgba(hex_: str, a: float) -> str:
+    h = hex_.lstrip("#")
+    return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{a})"
+
+
+def plotly_template() -> go.layout.Template:
+    axis = dict(gridcolor=GRID, linecolor=AXIS, zerolinecolor=AXIS, showline=True, gridwidth=1, automargin=True,
+                tickfont=dict(color=INK_2, size=11, family=FONT), title=dict(font=dict(color=INK_2, size=12, family=FONT)))
+    return go.layout.Template(layout=dict(
+        font=dict(family=FONT, color=INK, size=12), paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
+        colorway=[ORANGE, LAVENDER, MUTED, BLUE],
+        title=dict(font=dict(family=FONT, size=16, color=INK, weight=600), x=0.01, xanchor="left"),
+        xaxis=axis, yaxis=axis, bargap=0.35,
+        legend=dict(font=dict(color=INK_2, size=11, family=FONT), orientation="h", y=1.08, x=0, bgcolor="rgba(0,0,0,0)"),
+        hoverlabel=dict(bgcolor=SURFACE, bordercolor=AXIS, font=dict(color=INK, family=FONT)),
+        margin=dict(l=14, r=20, t=54, b=40),
+    ))
+
 
 st.set_page_config(page_title="Home Credit · Default Risk", page_icon="📊", layout="wide")
 TEMPLATE = plotly_template()
@@ -40,18 +84,50 @@ COLUMNS = [
 # --- Styling ------------------------------------------------------------------------------------
 st.markdown(f"""
 <style>
+  /* Type: Segoe UI everywhere (icons keep their own font) */
+  .stApp, .stApp p, .stApp div, .stApp label, .stApp input, .stApp button, .stApp li,
+  .stApp td, .stApp th, .stApp h1, .stApp h2, .stApp h3 {{ font-family: {FONT} !important; }}
+
+  /* Page: lavender gradient behind white cards */
+  .stApp {{ background: linear-gradient(90deg, {PAGE_FROM} 0%, #E4E6F1 45%, {PAGE_TO} 100%); }}
+  header[data-testid="stHeader"] {{ background: transparent; }}
   .block-container {{ padding-top: 1.6rem; max-width: 1400px; }}
-  h1 {{ font-weight: 600; font-size: 1.7rem !important; color: {INK}; margin-bottom: 0 !important; }}
-  .sub {{ color: {INK_2}; font-size: .92rem; margin-bottom: 1rem; }}
-  .tile {{ background: {SURFACE}; border: 1px solid rgba(11,11,11,.10); border-radius: 10px;
-           padding: 14px 16px; height: 100%; }}
-  .tile .lbl {{ color: {INK_2}; font-size: .80rem; }}
-  .tile .val {{ color: {INK}; font-size: 1.55rem; font-weight: 600; line-height: 1.3; }}
-  .tile .note {{ color: {INK_2}; font-size: .76rem; }}
-  .tile.hero .val {{ font-size: 3rem; }}
-  .insight {{ border-left: 3px solid {BLUE}; padding: 6px 12px; color: {INK}; background: #f4f8fd;
-              border-radius: 0 6px 6px 0; margin: 4px 0 10px 0; font-size: .92rem; }}
-  div[data-testid="stTabs"] button p {{ font-size: .95rem; }}
+
+  h1 {{ font-weight: 700; font-size: 1.75rem !important; color: {TITLE} !important; text-transform: uppercase;
+        letter-spacing: .01em; margin-bottom: 0 !important; }}
+  .sub {{ color: #737A88; font-size: .9rem; margin-bottom: 1rem; }}
+
+  /* KPI cards */
+  .tile {{ background: {SURFACE}; border: none; border-radius: 4px; box-shadow: 0 1px 3px rgba(38,47,75,.06);
+           padding: 16px 18px; height: 100%; }}
+  .tile .lbl {{ color: {KPI_LABEL}; font-size: .95rem; font-weight: 400; }}
+  .tile .val {{ color: {KPI_VALUE}; font-size: 1.75rem; font-weight: 600; line-height: 1.3; }}
+  .tile .note {{ color: #393A3C; font-size: .76rem; }}
+  .tile .note .good {{ color: {GOOD}; }}
+  .tile .note .bad {{ color: {BAD}; }}
+  .tile.hero .val {{ font-size: 1.75rem; }}
+
+  .insight {{ border-left: 3px solid {ORANGE}; padding: 8px 12px; color: {INK}; background: {SURFACE};
+              border-radius: 0 4px 4px 0; margin: 4px 0 10px 0; font-size: .9rem; }}
+
+  /* Chart, table and expander cards */
+  div[data-testid="stPlotlyChart"], div[data-testid="stDataFrame"], div[data-testid="stExpander"] {{
+      background: {SURFACE}; border-radius: 4px; box-shadow: 0 1px 3px rgba(38,47,75,.06); }}
+  div[data-testid="stPlotlyChart"] {{ padding: 0; overflow: hidden; }}
+  div[data-testid="stExpander"] details {{ border: none; }}
+
+  /* Filters */
+  [data-testid="stWidgetLabel"] p {{ color: {FILTER_LABEL} !important; font-size: .9rem; }}
+  div[data-baseweb="select"] > div {{ background: {SURFACE}; border-color: {FILTER_BORDER}; border-radius: 2px; }}
+  div[data-baseweb="select"] div, div[data-baseweb="select"] input {{ color: {FILTER_TEXT}; }}
+
+  /* Tabs: dark selected toggle, grey unselected, as in the template */
+  [role="tablist"] {{ gap: 2px; border-bottom: 1px solid {AXIS}; }}
+  [data-testid="stTab"] {{ padding: 4px 14px !important; border-radius: 0; background: transparent; }}
+  [data-testid="stTab"] p {{ font-size: .9rem; color: #737576 !important; }}
+  [data-testid="stTab"][aria-selected="true"] {{ background: {TAB_ACTIVE} !important; }}
+  [data-testid="stTab"][aria-selected="true"] p {{ color: #FFFFFF !important; }}
+  [data-testid="stTabs"] [data-baseweb="tab-highlight"], [role="tablist"] + div[aria-hidden] {{ background: {TAB_ACTIVE}; }}
 </style>""", unsafe_allow_html=True)
 
 
@@ -143,7 +219,8 @@ base = df[TARGET].mean()
 k = st.columns([1.4, 1, 1, 1, 1])
 delta = (base - base_all) * 100
 tile(k[0], "Default rate", f"{base:.1%}",
-     "Whole portfolio" if mask.all() else f"{delta:+.1f} pts vs portfolio {base_all:.1%}", hero=True)
+     "Whole portfolio" if mask.all() else
+     f'<span class="{"bad" if delta > 0 else "good"}">{delta:+.1f} pts</span> vs portfolio {base_all:.1%}', hero=True)
 tile(k[1], "Applications", f"{len(df):,}", f"{len(df)/len(df_all):.0%} of portfolio")
 tile(k[2], "Defaults", f"{int(df[TARGET].sum()):,}", "Clients with payment difficulties")
 tile(k[3], "Median annual income", f"{df.INCOME_CAPPED.median():,.0f}", f"Median credit {df.AMT_CREDIT.median():,.0f}")
@@ -166,7 +243,7 @@ with tabs[0]:
     fig.add_hline(y=base, line=dict(color=INK_2, width=1), annotation=dict(text=f"Avg {base:.1%}", font=dict(color=INK_2)))
     fig.update_yaxes(tickformat=".0%")
     fig.update_xaxes(title="Risk decile (1 = lowest external score)", dtick=1, showgrid=False)
-    c1.plotly_chart(fig_layout(fig, "Default rate by external-score decile"), width="stretch", config=CFG)
+    c1.plotly_chart(fig_layout(fig, "Default rate by external-score decile"), width="stretch", config=CFG, theme=None)
 
     x = np.r_[0, bands.cum_share_applicants]
     y = np.r_[0, bands.cum_share_defaults]
@@ -174,12 +251,12 @@ with tabs[0]:
     fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1], mode="lines", line=dict(color=AXIS, width=1), name="Random review",
                              hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=x, y=y, mode="lines+markers", line=dict(color=BLUE, width=2), fill="tonexty",
-                             fillcolor="rgba(37,125,224,0.10)", marker=dict(size=8, line=dict(color=SURFACE, width=2)),
+                             fillcolor=_rgba(LAVENDER, 0.25), marker=dict(size=8, line=dict(color=SURFACE, width=2)),
                              name="Score-ranked review",
                              hovertemplate="Review riskiest %{x:.0%} → catch %{y:.0%} of defaults<extra></extra>"))
     fig.update_xaxes(tickformat=".0%", title="Share of applicants reviewed (riskiest first)")
     fig.update_yaxes(tickformat=".0%", title="Share of defaults captured")
-    c2.plotly_chart(fig_layout(fig, f"Riskiest 20% of applicants hold {y[2]:.0%} of defaults"), width="stretch", config=CFG)
+    c2.plotly_chart(fig_layout(fig, f"Riskiest 20% of applicants hold {y[2]:.0%} of defaults"), width="stretch", config=CFG, theme=None)
     table_view(bands.round(4), "t_bands")
 
     drv = A.compare_by_target(df).head(15).iloc[::-1]
@@ -191,10 +268,10 @@ with tabs[0]:
                       "<br>Median repaid %{customdata[2]:,.3f} · defaulted %{customdata[3]:,.3f}<extra></extra>"))
     fig.update_xaxes(title="Separation power |AUC − 0.5|")
     fig.update_yaxes(showgrid=False)
-    fig.add_annotation(text="<span style='color:#f47230'>■</span> higher = riskier   <span style='color:#257de0'>■</span> higher = safer",
+    fig.add_annotation(text=f"<span style='color:{ORANGE}'>■</span> higher = riskier   <span style='color:{BLUE}'>■</span> higher = safer",
                        xref="paper", yref="paper", x=1, y=0.02, showarrow=False, xanchor="right", font=dict(color=INK_2))
     st.plotly_chart(fig_layout(fig, "Which factors best separate defaulters from repayers?", height=540),
-                    width="stretch", config=CFG)
+                    width="stretch", config=CFG, theme=None)
     table_view(drv.iloc[::-1].round(4), "t_drivers")
 
 # --- 2. Segments -------------------------------------------------------------------------------------
@@ -208,7 +285,7 @@ with tabs[1]:
     ordered = {"AGE_BAND", "EMPLOYMENT_BAND", "INCOME_BAND", "CHILDREN", "REGION_RATING_CLIENT"}
     for col_ui, name in [(c1, left), (c2, right)]:
         col = seg_opts[name]
-        col_ui.plotly_chart(segment_chart(df, col, base, sort=col not in ordered), width="stretch", config=CFG)
+        col_ui.plotly_chart(segment_chart(df, col, base, sort=col not in ordered), width="stretch", config=CFG, theme=None)
     tests = A.segment_tests(df)
     tests["variable"] = tests["variable"].map(label)
     st.markdown("**How strongly does each segment variable relate to default?** (chi-square test, Cramér's V effect size)")
@@ -230,27 +307,27 @@ with tabs[2]:
         t = t[t.applicants >= 100]
         fig = go.Figure()
         fig.add_trace(go.Scatter(x=np.r_[t.mid, t.mid[::-1]], y=np.r_[t.ci_high, t.ci_low[::-1]], fill="toself",
-                                 fillcolor="rgba(37,125,224,0.12)", line=dict(width=0), hoverinfo="skip", showlegend=False))
+                                 fillcolor=_rgba(LAVENDER, 0.30), line=dict(width=0), hoverinfo="skip", showlegend=False))
         fig.add_trace(go.Scatter(x=t.mid, y=t.default_rate, mode="lines", line=dict(color=BLUE, width=2), showlegend=False,
                                  customdata=t.applicants,
                                  hovertemplate=xt + " %{x:.1f}<br>Default rate %{y:.1%}<br>n = %{customdata:,}<extra></extra>"))
         fig.update_yaxes(tickformat=".0%", rangemode="tozero")
         fig.update_xaxes(title=xt)
         fig.update_layout(hovermode="x")
-        col_ui.plotly_chart(fig_layout(fig, f"Default rate by {xt.lower()}"), width="stretch", config=CFG)
+        col_ui.plotly_chart(fig_layout(fig, f"Default rate by {xt.lower()}"), width="stretch", config=CFG, theme=None)
 
     pt = load_table("step4_trend_prev_applications")
     c1, c2 = st.columns(2)
     fig = go.Figure(go.Bar(x=pt.YEARS_BEFORE, y=pt.applications, marker=dict(color=BLUE, cornerradius=4), width=0.6,
                            hovertemplate="%{x} years before<br>%{y:,} prior applications<extra></extra>"))
     fig.update_xaxes(autorange="reversed", title="Years before current application", dtick=1, showgrid=False)
-    c1.plotly_chart(fig_layout(fig, "Prior Home Credit applications (all applicants)"), width="stretch", config=CFG)
+    c1.plotly_chart(fig_layout(fig, "Prior Home Credit applications (all applicants)"), width="stretch", config=CFG, theme=None)
     fig = go.Figure(go.Scatter(x=pt.YEARS_BEFORE, y=pt.refusal_rate, mode="lines+markers", line=dict(color=BLUE, width=2),
                                marker=dict(size=8, line=dict(color=SURFACE, width=2)),
                                hovertemplate="%{x} years before<br>Refusal rate %{y:.1%}<extra></extra>"))
     fig.update_xaxes(autorange="reversed", title="Years before current application", dtick=1)
     fig.update_yaxes(tickformat=".0%", rangemode="tozero")
-    c2.plotly_chart(fig_layout(fig, "Refusal rate of those prior applications"), width="stretch", config=CFG)
+    c2.plotly_chart(fig_layout(fig, "Refusal rate of those prior applications"), width="stretch", config=CFG, theme=None)
 
 # --- 4. Affordability ----------------------------------------------------------------------------------
 with tabs[3]:
@@ -270,7 +347,7 @@ with tabs[3]:
         fig.add_hline(y=base, line=dict(color=INK_2, width=1), annotation=dict(text=f"Avg {base:.1%}", font=dict(color=INK_2)))
         fig.update_yaxes(tickformat=".0%")
         fig.update_xaxes(title=xt, showgrid=False)
-        col_ui.plotly_chart(fig_layout(fig, f"Default rate by {xt.lower()}"), width="stretch", config=CFG)
+        col_ui.plotly_chart(fig_layout(fig, f"Default rate by {xt.lower()}"), width="stretch", config=CFG, theme=None)
 
     metric = st.radio("Distribution of", ["Payment-to-income", "Credit-to-income", "External score (average)"], horizontal=True)
     col = {"Payment-to-income": "PAYMENT_TO_INCOME", "Credit-to-income": "CREDIT_TO_INCOME",
@@ -286,7 +363,7 @@ with tabs[3]:
     fig.update_yaxes(showticklabels=False, title="Density")
     fig.update_xaxes(title=metric)
     st.plotly_chart(fig_layout(fig, f"{metric}: repaid vs defaulted applicants (≤ 99th percentile)"),
-                    width="stretch", config=CFG)
+                    width="stretch", config=CFG, theme=None)
 
 # --- 5. Credit history -------------------------------------------------------------------------------------
 with tabs[4]:
@@ -309,7 +386,7 @@ with tabs[4]:
     fig.update_xaxes(tickformat=".0%", rangemode="tozero", title="Default rate")
     fig.update_yaxes(showgrid=False)
     st.plotly_chart(fig_layout(fig, "Default rate with vs without each credit-history signal", height=430),
-                    width="stretch", config=CFG)
+                    width="stretch", config=CFG, theme=None)
     table_view(h.iloc[::-1].round(4), "t_hist")
     st.caption("Instalment features cover only ~59% of applicants because installments_payments.csv is truncated in "
                "this copy of the data.")
@@ -347,13 +424,13 @@ with tabs[5]:
     fig.add_vline(x=cut, line=dict(color=INK_2, width=1))
     fig.update_xaxes(tickformat=".0%", title="Share of applicants reviewed")
     fig.update_yaxes(tickformat=".0%", title="Defaults caught", rangemode="tozero")
-    c2.plotly_chart(fig_layout(fig, "Defaults caught as the review threshold rises", height=300), width="stretch", config=CFG)
+    c2.plotly_chart(fig_layout(fig, "Defaults caught as the review threshold rises", height=300), width="stretch", config=CFG, theme=None)
     fig = go.Figure(go.Scatter(x=grid, y=rate_curve, mode="lines", line=dict(color=BLUE, width=2),
                                hovertemplate="Review %{x:.0%} → approved-book default rate %{y:.2%}<extra></extra>"))
     fig.add_vline(x=cut, line=dict(color=INK_2, width=1))
     fig.update_xaxes(tickformat=".0%", title="Share of applicants reviewed")
     fig.update_yaxes(tickformat=".1%", title="Default rate", rangemode="tozero")
-    c2.plotly_chart(fig_layout(fig, "Default rate of the remaining approved applicants", height=300), width="stretch", config=CFG)
+    c2.plotly_chart(fig_layout(fig, "Default rate of the remaining approved applicants", height=300), width="stretch", config=CFG, theme=None)
 
     st.markdown("**Proposed four-tier policy** (external-score deciles: 1 → decline/senior review, 2-3 → manual review, "
                 "4-6 → approve with conditions, 7-10 → auto-approve)")
@@ -373,7 +450,7 @@ with tabs[6]:
                            hovertemplate="%{y}<br>%{x:.1%} missing<extra></extra>"))
     fig.update_xaxes(tickformat=".0%", range=[0, 1])
     fig.update_yaxes(showgrid=False, tickfont=dict(size=10))
-    c1.plotly_chart(fig_layout(fig, "Top 20 columns by missing values (raw data)", height=560), width="stretch", config=CFG)
+    c1.plotly_chart(fig_layout(fig, "Top 20 columns by missing values (raw data)", height=560), width="stretch", config=CFG, theme=None)
     prof = load_table("step2_table_profile")
     c2.markdown("**Source tables**")
     c2.dataframe(prof[["table", "rows", "columns", "applicants_covered", "pct_cells_missing"]]

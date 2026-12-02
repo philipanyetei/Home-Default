@@ -55,7 +55,7 @@ pip install -r requirements.txt
 
 # Put the 8 Home Credit CSV files in data/raw/, then:
 python run_pipeline.py          # ~1 min: profile -> clean -> features -> analysis -> charts
-streamlit run dashboard/app.py  # interactive dashboard at http://localhost:8501
+streamlit run dashboard/app.py  # interactive dashboard at http://localhost:8502
 ```
 
 The data is the [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk/data) dataset (≈2 GB, excluded from git).
