@@ -1,0 +1,12 @@
+# Pinned to versions that load under Windows Smart App Control.
+pandas==2.2.3
+numpy>=2.0
+pyarrow>=15
+scipy>=1.11
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+streamlit>=1.35
+jupyter
+jupytext
+ipykernel

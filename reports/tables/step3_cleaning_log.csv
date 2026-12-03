@@ -1,0 +1,20 @@
+check,column,issue,rows_affected,action
+Duplicates,all columns,Fully duplicated rows,0,None found - no action
+Duplicates,SK_ID_CURR,Repeated applicant IDs,0,None found - IDs are unique
+Invalid values,DAYS_EMPLOYED,"Sentinel 365243 (~1,000 years) = not employed",44324,Set to NaN; kept signal in FLAG_NOT_EMPLOYED
+Invalid values,CODE_GENDER,Placeholder 'XNA',3,Set to missing
+Invalid values,NAME_FAMILY_STATUS,Placeholder 'Unknown',1,Set to missing
+Invalid values,AMT_ANNUITY,Annuity larger than total credit,0,None found
+Incorrect types,DAYS_*,Negative day counts are hard to read,246009,"Converted to positive years (AGE_YEARS, YEARS_EMPLOYED, ...)"
+Incorrect types,"FLAG_OWN_CAR, FLAG_OWN_REALTY",Y/N text flags,246009,Mapped to 1/0 integers
+Incorrect types,14 text columns,Stored as free text,246009,Converted to pandas category
+Inconsistent categories,ORGANIZATION_TYPE,58 labels incl. numbered sub-types ('Industry: type 1..13'),97665,Grouped into 35 ORG_GROUP values; XNA -> 'Not employed / pensioner'
+Inconsistent categories,NAME_EDUCATION_TYPE,Long / inconsistent labels,246009,Shortened into EDUCATION
+Missing values,OCCUPATION_TYPE,"Missing occupation (informative, not random)",77106,Filled with explicit 'Not stated' category
+Missing values,28 *_MODE / *_MEDI columns,"Redundant copies of *_AVG building stats, ~50-70% missing",246009,Dropped (kept *_AVG versions)
+Missing values,EXT_SOURCE_1/2/3,External scores missing (EXT_SOURCE_1 ~56%),138525,Not imputed; added *_MISSING flags; EXT_SOURCE_MEAN averages the available scores
+Missing values,AMT_ANNUITY,Small number of missing values,10,Imputed with median
+Missing values,AMT_GOODS_PRICE,Small number of missing values,224,Imputed with median
+Missing values,CNT_FAM_MEMBERS,Small number of missing values,1,Imputed with median
+Outliers,AMT_INCOME_TOTAL,"Incomes above the 99.9th percentile (900,000)",227,Kept raw value; capped copy INCOME_CAPPED used in ratios and charts
+Outliers,CNT_CHILDREN,More than 6 children (plausible but rare),16,Kept; grouped as '3+' in segment analysis

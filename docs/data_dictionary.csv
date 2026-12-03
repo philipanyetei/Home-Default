@@ -1,0 +1,219 @@
+table,column,dtype,pct_missing,n_unique,example_values,description
+application_train,TARGET,int8,0.0,2,"0, 1","1 = client had payment difficulties (late >X days on a first instalment), 0 = all other cases"
+application_train,NAME_CONTRACT_TYPE,category,0.0,2,"Cash loans, Revolving loans",Cash loan or revolving loan
+application_train,CODE_GENDER,category,0.0,3,"F, M, XNA",Gender of the client
+application_train,FLAG_OWN_CAR,category,0.0,2,"N, Y",Client owns a car
+application_train,FLAG_OWN_REALTY,category,0.0,2,"N, Y",Client owns a house or flat
+application_train,CNT_CHILDREN,int8,0.0,14,"0, 1, 2",Number of children
+application_train,AMT_INCOME_TOTAL,float32,0.0,2185,"270000.0, 135000.0, 121500.0",Annual income of the client
+application_train,AMT_CREDIT,float32,0.0,5267,"1.2935025e+06, 312682.5, 513000.0",Credit amount of the loan
+application_train,AMT_ANNUITY,float32,0.0,13150,"35698.5, 29686.5, 21865.5",Loan annuity (periodic repayment amount)
+application_train,AMT_GOODS_PRICE,float32,0.1,883,"1.1295e+06, 297000.0, 513000.0",Price of the goods the loan is for (consumer loans)
+application_train,NAME_TYPE_SUITE,category,0.4,7,"Family, Unaccompanied, Spouse, partner",Who accompanied the client when applying
+application_train,NAME_INCOME_TYPE,category,0.0,8,"State servant, Working, Pensioner","Income source (working, pensioner, state servant, ...)"
+application_train,NAME_EDUCATION_TYPE,category,0.0,5,"Higher education, Secondary / secondary special, Incomplete higher",Highest education level
+application_train,NAME_FAMILY_STATUS,category,0.0,6,"Married, Civil marriage, Single / not married",Family status
+application_train,NAME_HOUSING_TYPE,category,0.0,6,"House / apartment, Rented apartment, With parents","Housing situation (own, rented, with parents, ...)"
+application_train,REGION_POPULATION_RELATIVE,float32,0.0,81,"0.003541, 0.008019, 0.028663",Normalised population of the client's region (higher = more populated)
+application_train,DAYS_BIRTH,int16,0.0,17418,"-16765, -19005, -19932","Client age in days at application (negative, relative to application)"
+application_train,DAYS_EMPLOYED,int32,0.0,12078,"-1188, -3039, -3038",Days employed before application (negative); 365243 = not employed
+application_train,DAYS_REGISTRATION,float32,0.0,15367,"-1186.0, -9833.0, -4311.0",Days since the client changed registration
+application_train,DAYS_ID_PUBLISH,int16,0.0,6140,"-291, -2437, -3458",Days since the client changed their ID document
+application_train,OWN_CAR_AGE,float32,65.9,59,"8.0, 23.0, 17.0",Age of the client's car (years)
+application_train,FLAG_MOBIL,int8,0.0,2,"1, 0",Binary flag: mobil
+application_train,FLAG_EMP_PHONE,int8,0.0,2,"1, 0",Binary flag: emp phone
+application_train,FLAG_WORK_PHONE,int8,0.0,2,"0, 1",Binary flag: work phone
+application_train,FLAG_CONT_MOBILE,int8,0.0,2,"1, 0",Binary flag: cont mobile
+application_train,FLAG_PHONE,int8,0.0,2,"1, 0",Binary flag: phone
+application_train,FLAG_EMAIL,int8,0.0,2,"0, 1",Binary flag: email
+application_train,OCCUPATION_TYPE,category,31.3,18,"Core staff, Laborers, Managers",Occupation of the client
+application_train,CNT_FAM_MEMBERS,float32,0.0,16,"2.0, 1.0, 3.0",Number of family members
+application_train,REGION_RATING_CLIENT,int8,0.0,3,"1, 2, 3",Home Credit's rating of the client's region (1 best - 3 worst)
+application_train,REGION_RATING_CLIENT_W_CITY,int8,0.0,3,"1, 2, 3",Region rating taking the city into account (1-3)
+application_train,WEEKDAY_APPR_PROCESS_START,category,0.0,7,"MONDAY, WEDNESDAY, THURSDAY",Weekday the application was started
+application_train,HOUR_APPR_PROCESS_START,int8,0.0,24,"11, 17, 16",Hour the application was started
+application_train,REG_REGION_NOT_LIVE_REGION,int8,0.0,2,"0, 1",Address mismatch flag: reg region not live region
+application_train,REG_REGION_NOT_WORK_REGION,int8,0.0,2,"0, 1",Address mismatch flag: reg region not work region
+application_train,LIVE_REGION_NOT_WORK_REGION,int8,0.0,2,"0, 1",Address mismatch flag: live region not work region
+application_train,REG_CITY_NOT_LIVE_CITY,int8,0.0,2,"0, 1",Address mismatch flag: reg city not live city
+application_train,REG_CITY_NOT_WORK_CITY,int8,0.0,2,"0, 1",Address mismatch flag: reg city not work city
+application_train,LIVE_CITY_NOT_WORK_CITY,int8,0.0,2,"0, 1",Address mismatch flag: live city not work city
+application_train,ORGANIZATION_TYPE,category,0.0,58,"School, Business Entity Type 3, Religion",Type of organisation where the client works
+application_train,EXT_SOURCE_1,float32,56.3,94619,"0.31126732, 0.58733404, 0.31976017","Normalised score from external data source 1 (0-1, higher = lower risk)"
+application_train,EXT_SOURCE_2,float32,0.2,108873,"0.6222458, 0.6504417, 0.3227383","Normalised score from external data source 2 (0-1, higher = lower risk)"
+application_train,EXT_SOURCE_3,float32,19.8,807,"0.6212263, 0.5406544, 0.7517237","Normalised score from external data source 3 (0-1, higher = lower risk)"
+application_train,APARTMENTS_AVG,float32,50.8,2257,"0.0959, 0.1474, 0.3495",Normalised building info (average) about where the client lives
+application_train,BASEMENTAREA_AVG,float32,58.5,3692,"0.0529, 0.0973, 0.1335",Normalised building info (average) about where the client lives
+application_train,YEARS_BEGINEXPLUATATION_AVG,float32,48.8,267,"0.9851, 0.9806, 0.9985",Normalised building info (average) about where the client lives
+application_train,YEARS_BUILD_AVG,float32,66.5,148,"0.796, 0.7348, 0.9796",Normalised building info (average) about where the client lives
+application_train,COMMONAREA_AVG,float32,69.9,3032,"0.0605, 0.0582, 0.1143",Normalised building info (average) about where the client lives
+application_train,ELEVATORS_AVG,float32,53.3,250,"0.08, 0.16, 0.4",Normalised building info (average) about where the client lives
+application_train,ENTRANCES_AVG,float32,50.4,273,"0.0345, 0.1379, 0.1724",Normalised building info (average) about where the client lives
+application_train,FLOORSMAX_AVG,float32,49.8,384,"0.2917, 0.3333, 0.6667",Normalised building info (average) about where the client lives
+application_train,FLOORSMIN_AVG,float32,67.9,291,"0.3333, 0.375, 0.7083",Normalised building info (average) about where the client lives
+application_train,LANDAREA_AVG,float32,59.4,3415,"0.013, 0.0931, 0.1758",Normalised building info (average) about where the client lives
+application_train,LIVINGAPARTMENTS_AVG,float32,68.4,1801,"0.0773, 0.1202, 0.2849",Normalised building info (average) about where the client lives
+application_train,LIVINGAREA_AVG,float32,50.2,5064,"0.0549, 0.1397, 0.3774",Normalised building info (average) about where the client lives
+application_train,NONLIVINGAPARTMENTS_AVG,float32,69.5,365,"0.0039, 0.0, 0.0193",Normalised building info (average) about where the client lives
+application_train,NONLIVINGAREA_AVG,float32,55.3,3146,"0.0098, 0.0, 0.1001",Normalised building info (average) about where the client lives
+application_train,APARTMENTS_MODE,float32,50.8,743,"0.0924, 0.1502, 0.3561",Normalised building info (mode) about where the client lives
+application_train,BASEMENTAREA_MODE,float32,58.5,3748,"0.0538, 0.101, 0.1386",Normalised building info (mode) about where the client lives
+application_train,YEARS_BEGINEXPLUATATION_MODE,float32,48.8,212,"0.9851, 0.9806, 0.9985",Normalised building info (mode) about where the client lives
+application_train,YEARS_BUILD_MODE,float32,66.5,154,"0.804, 0.7452, 0.9804",Normalised building info (mode) about where the client lives
+application_train,COMMONAREA_MODE,float32,69.9,2988,"0.0497, 0.0587, 0.1153",Normalised building info (mode) about where the client lives
+application_train,ELEVATORS_MODE,float32,53.3,26,"0.0806, 0.1611, 0.4028",Normalised building info (mode) about where the client lives
+application_train,ENTRANCES_MODE,float32,50.4,30,"0.0345, 0.1379, 0.1724",Normalised building info (mode) about where the client lives
+application_train,FLOORSMAX_MODE,float32,49.8,25,"0.2917, 0.3333, 0.6667",Normalised building info (mode) about where the client lives
+application_train,FLOORSMIN_MODE,float32,67.9,25,"0.3333, 0.375, 0.7083",Normalised building info (mode) about where the client lives
+application_train,LANDAREA_MODE,float32,59.4,3463,"0.0128, 0.0952, 0.1798",Normalised building info (mode) about where the client lives
+application_train,LIVINGAPARTMENTS_MODE,float32,68.4,719,"0.079, 0.1313, 0.3113",Normalised building info (mode) about where the client lives
+application_train,LIVINGAREA_MODE,float32,50.2,5154,"0.0554, 0.1456, 0.3932",Normalised building info (mode) about where the client lives
+application_train,NONLIVINGAPARTMENTS_MODE,float32,69.5,157,"0.0, 0.0195, 0.0078",Normalised building info (mode) about where the client lives
+application_train,NONLIVINGAREA_MODE,float32,55.3,3173,"0.0, 0.106, 0.0065",Normalised building info (mode) about where the client lives
+application_train,APARTMENTS_MEDI,float32,50.8,1123,"0.0968, 0.1489, 0.3529",Normalised building info (median) about where the client lives
+application_train,BASEMENTAREA_MEDI,float32,58.5,3682,"0.0529, 0.0973, 0.1335",Normalised building info (median) about where the client lives
+application_train,YEARS_BEGINEXPLUATATION_MEDI,float32,48.8,235,"0.9851, 0.9806, 0.9985",Normalised building info (median) about where the client lives
+application_train,YEARS_BUILD_MEDI,float32,66.5,150,"0.7987, 0.7383, 0.9799",Normalised building info (median) about where the client lives
+application_train,COMMONAREA_MEDI,float32,69.9,3058,"0.0608, 0.0585, 0.115",Normalised building info (median) about where the client lives
+application_train,ELEVATORS_MEDI,float32,53.3,46,"0.08, 0.16, 0.4",Normalised building info (median) about where the client lives
+application_train,ENTRANCES_MEDI,float32,50.4,45,"0.0345, 0.1379, 0.1724",Normalised building info (median) about where the client lives
+application_train,FLOORSMAX_MEDI,float32,49.8,48,"0.2917, 0.3333, 0.6667",Normalised building info (median) about where the client lives
+application_train,FLOORSMIN_MEDI,float32,67.9,47,"0.3333, 0.375, 0.7083",Normalised building info (median) about where the client lives
+application_train,LANDAREA_MEDI,float32,59.4,3454,"0.0132, 0.0947, 0.1789",Normalised building info (median) about where the client lives
+application_train,LIVINGAPARTMENTS_MEDI,float32,68.4,1069,"0.0787, 0.1223, 0.2899",Normalised building info (median) about where the client lives
+application_train,LIVINGAREA_MEDI,float32,50.2,5146,"0.0558, 0.1422, 0.3842",Normalised building info (median) about where the client lives
+application_train,NONLIVINGAPARTMENTS_MEDI,float32,69.5,200,"0.0039, 0.0, 0.0194",Normalised building info (median) about where the client lives
+application_train,NONLIVINGAREA_MEDI,float32,55.3,3173,"0.01, 0.0, 0.1022",Normalised building info (median) about where the client lives
+application_train,FONDKAPREMONT_MODE,category,68.4,4,"reg oper account, org spec account, reg oper spec account",Normalised building info (mode) about where the client lives
+application_train,HOUSETYPE_MODE,category,50.2,3,"block of flats, terraced house, specific housing",Normalised building info (mode) about where the client lives
+application_train,TOTALAREA_MODE,float32,48.3,4994,"0.0714, 0.1417, 0.3811",Normalised building info (mode) about where the client lives
+application_train,WALLSMATERIAL_MODE,category,50.9,7,"Block, Panel, Stone, brick",Normalised building info (mode) about where the client lives
+application_train,EMERGENCYSTATE_MODE,category,47.4,2,"No, Yes",Normalised building info (mode) about where the client lives
+application_train,OBS_30_CNT_SOCIAL_CIRCLE,float32,0.3,33,"1.0, 2.0, 0.0",Client's social circle observed with 30 DPD default
+application_train,DEF_30_CNT_SOCIAL_CIRCLE,float32,0.3,9,"0.0, 1.0, 2.0",Client's social circle defaulted on 30 DPD
+application_train,OBS_60_CNT_SOCIAL_CIRCLE,float32,0.3,32,"1.0, 2.0, 0.0",
+application_train,DEF_60_CNT_SOCIAL_CIRCLE,float32,0.3,9,"0.0, 1.0, 2.0",
+application_train,DAYS_LAST_PHONE_CHANGE,float32,0.0,3737,"-828.0, -617.0, -1106.0",Days since the client changed phone
+application_train,FLAG_DOCUMENT_2,int8,0.0,2,"0, 1",Client provided document 2
+application_train,FLAG_DOCUMENT_3,int8,0.0,2,"1, 0",Client provided document 3
+application_train,FLAG_DOCUMENT_4,int8,0.0,2,"0, 1",Client provided document 4
+application_train,FLAG_DOCUMENT_5,int8,0.0,2,"0, 1",Client provided document 5
+application_train,FLAG_DOCUMENT_6,int8,0.0,2,"0, 1",Client provided document 6
+application_train,FLAG_DOCUMENT_7,int8,0.0,2,"0, 1",Client provided document 7
+application_train,FLAG_DOCUMENT_8,int8,0.0,2,"0, 1",Client provided document 8
+application_train,FLAG_DOCUMENT_9,int8,0.0,2,"0, 1",Client provided document 9
+application_train,FLAG_DOCUMENT_10,int8,0.0,2,"0, 1",Client provided document 10
+application_train,FLAG_DOCUMENT_11,int8,0.0,2,"0, 1",Client provided document 11
+application_train,FLAG_DOCUMENT_12,int8,0.0,2,"0, 1",Client provided document 12
+application_train,FLAG_DOCUMENT_13,int8,0.0,2,"0, 1",Client provided document 13
+application_train,FLAG_DOCUMENT_14,int8,0.0,2,"0, 1",Client provided document 14
+application_train,FLAG_DOCUMENT_15,int8,0.0,2,"0, 1",Client provided document 15
+application_train,FLAG_DOCUMENT_16,int8,0.0,2,"0, 1",Client provided document 16
+application_train,FLAG_DOCUMENT_17,int8,0.0,2,"0, 1",Client provided document 17
+application_train,FLAG_DOCUMENT_18,int8,0.0,2,"0, 1",Client provided document 18
+application_train,FLAG_DOCUMENT_19,int8,0.0,2,"0, 1",Client provided document 19
+application_train,FLAG_DOCUMENT_20,int8,0.0,2,"0, 1",Client provided document 20
+application_train,FLAG_DOCUMENT_21,int8,0.0,2,"0, 1",Client provided document 21
+application_train,AMT_REQ_CREDIT_BUREAU_HOUR,float32,13.5,4,"0.0, 1.0, 2.0",Credit-bureau enquiries in the period hour
+application_train,AMT_REQ_CREDIT_BUREAU_DAY,float32,13.5,8,"0.0, 1.0, 3.0",Credit-bureau enquiries in the period day
+application_train,AMT_REQ_CREDIT_BUREAU_WEEK,float32,13.5,9,"0.0, 1.0, 3.0",Credit-bureau enquiries in the period week
+application_train,AMT_REQ_CREDIT_BUREAU_MON,float32,13.5,23,"0.0, 1.0, 2.0",Credit-bureau enquiries in the period mon
+application_train,AMT_REQ_CREDIT_BUREAU_QRT,float32,13.5,11,"0.0, 1.0, 2.0",Credit-bureau enquiries in the period qrt
+application_train,AMT_REQ_CREDIT_BUREAU_YEAR,float32,13.5,22,"0.0, 1.0, 2.0",Credit-bureau enquiries in the year before application
+application_train,SK_ID_CURR,int32,0.0,246009,"278621, 139008, 138348",Applicant / current loan ID (join key across tables)
+bureau,SK_ID_BUREAU,int32,0.0,1465325,"5714462, 5714463, 5714464",ID of a credit reported by the Credit Bureau
+bureau,CREDIT_ACTIVE,category,0.0,4,"Closed, Active, Sold","Status of the bureau credit (Active, Closed, Sold, Bad debt)"
+bureau,CREDIT_CURRENCY,category,0.0,4,"currency 1, currency 2, currency 4",
+bureau,DAYS_CREDIT,int16,0.0,2923,"-497, -208, -203",Days before application the client applied for the bureau credit
+bureau,CREDIT_DAY_OVERDUE,int16,0.0,893,"0, 2603, 6",Days past due on the bureau credit at application
+bureau,DAYS_CREDIT_ENDDATE,float32,6.1,13641,"-153.0, 1075.0, 528.0",
+bureau,DAYS_ENDDATE_FACT,float32,37.2,2916,"-153.0, -1203.0, -1336.0",
+bureau,AMT_CREDIT_MAX_OVERDUE,float32,64.7,61066,"77674.5, 0.0, 14985.0",
+bureau,CNT_CREDIT_PROLONG,int8,0.0,10,"0, 2, 1",
+bureau,AMT_CREDIT_SUM,float32,0.0,211513,"91323.0, 225000.0, 464323.5",Current credit amount of the bureau credit
+bureau,AMT_CREDIT_SUM_DEBT,float32,15.2,202909,"0.0, 171342.0, 71017.38",Current debt on the bureau credit
+bureau,AMT_CREDIT_SUM_LIMIT,float32,33.4,45290,"108982.62, 0.0, 228320.1",
+bureau,AMT_CREDIT_SUM_OVERDUE,float32,0.0,1440,"0.0, 231.525, 288.0",Current overdue amount on the bureau credit
+bureau,CREDIT_TYPE,category,0.0,15,"Consumer credit, Credit card, Car loan",
+bureau,DAYS_CREDIT_UPDATE,int32,0.0,2980,"-131, -20, -16",
+bureau,AMT_ANNUITY,float32,77.1,30103,"0.0, 2691.0, 24462.0",Loan annuity (periodic repayment amount)
+bureau,SK_ID_CURR,int32,0.0,263491,"254629, 270608, 234055",Applicant / current loan ID (join key across tables)
+bureau_balance,SK_ID_BUREAU,int32,0.0,817395,"5715448, 5715449, 5715451",ID of a credit reported by the Credit Bureau
+bureau_balance,MONTHS_BALANCE,int8,0.0,97,"0, -1, -2",Month relative to application (-1 = most recent month)
+bureau_balance,STATUS,category,0.0,8,"C, 0, X","Bureau monthly status: C closed, X unknown, 0 no DPD, 1-5 increasing DPD buckets"
+previous_application,SK_ID_PREV,int32,0.0,1413701,"2030495, 1696966, 2154916",ID of a previous Home Credit loan
+previous_application,NAME_CONTRACT_TYPE,category,0.0,4,"Consumer loans, Cash loans, Revolving loans",Cash loan or revolving loan
+previous_application,AMT_ANNUITY,float32,21.7,329537,"1730.43, 68258.66, 12417.39",Loan annuity (periodic repayment amount)
+previous_application,AMT_APPLICATION,float32,0.0,86766,"17145.0, 1.8e+06, 108400.5",Amount the client asked for on the previous application
+previous_application,AMT_CREDIT,float32,0.0,81729,"17145.0, 1.754721e+06, 119848.5",Credit amount of the loan
+previous_application,AMT_DOWN_PAYMENT,float32,53.0,26863,"0.0, 180000.0, 24750.0",
+previous_application,AMT_GOODS_PRICE,float32,22.6,86766,"17145.0, 1.8e+06, 108400.5",Price of the goods the loan is for (consumer loans)
+previous_application,WEEKDAY_APPR_PROCESS_START,category,0.0,7,"SATURDAY, SUNDAY, THURSDAY",Weekday the application was started
+previous_application,HOUR_APPR_PROCESS_START,int8,0.0,24,"15, 18, 14",Hour the application was started
+previous_application,FLAG_LAST_APPL_PER_CONTRACT,category,0.0,2,"Y, N",Binary flag: last appl per contract
+previous_application,NFLAG_LAST_APPL_IN_DAY,int8,0.0,2,"1, 0",
+previous_application,RATE_DOWN_PAYMENT,float32,53.0,172023,"0.0, 0.10132539, 0.5564846",
+previous_application,RATE_INTEREST_PRIMARY,float32,99.7,136,"0.18283181, 0.19691432, 0.17981412",
+previous_application,RATE_INTEREST_PRIVILEGED,float32,99.7,23,"0.86733615, 0.8065539, 0.852537",
+previous_application,NAME_CASH_LOAN_PURPOSE,category,0.0,25,"XAP, XNA, Other",
+previous_application,NAME_CONTRACT_STATUS,category,0.0,4,"Approved, Refused, Canceled","Status of the previous application/contract (Approved, Refused, ...)"
+previous_application,DAYS_DECISION,int16,0.0,2922,"-73, -472, -548",Days before current application the previous decision was made
+previous_application,NAME_PAYMENT_TYPE,category,0.0,4,"Cash through the bank, XNA, Cashless from the account of the employer",
+previous_application,CODE_REJECT_REASON,category,0.0,9,"XAP, SCO, HC",
+previous_application,NAME_TYPE_SUITE,category,49.1,7,"Unaccompanied, Family, Spouse, partner",Who accompanied the client when applying
+previous_application,NAME_CLIENT_TYPE,category,0.0,4,"Repeater, New, Refreshed",
+previous_application,NAME_GOODS_CATEGORY,category,0.0,27,"Mobile, Clothing and Accessories, Furniture",
+previous_application,NAME_PORTFOLIO,category,0.0,5,"POS, Cash, Cards",
+previous_application,NAME_PRODUCT_TYPE,category,0.0,3,"XNA, x-sell, walk-in",
+previous_application,CHANNEL_TYPE,category,0.0,8,"Country-wide, Regional / Local, Stone",
+previous_application,SELLERPLACE_AREA,int32,0.0,2077,"35, 55, 196",
+previous_application,NAME_SELLER_INDUSTRY,category,0.0,11,"Connectivity, Furniture, XNA",
+previous_application,CNT_PAYMENT,float32,21.7,48,"12.0, 36.0, 6.0",
+previous_application,NAME_YIELD_GROUP,category,0.0,5,"middle, low_normal, low_action",
+previous_application,PRODUCT_COMBINATION,category,0.0,17,"POS mobile with interest, POS industry with interest, Cash X-Sell: low",
+previous_application,DAYS_FIRST_DRAWING,float32,39.7,2799,"365243.0, -713.0, -2405.0",
+previous_application,DAYS_FIRST_DUE,float32,39.7,2892,"-42.0, -512.0, -134.0",
+previous_application,DAYS_LAST_DUE_1ST_VERSION,float32,39.7,4604,"300.0, -182.0, 916.0",
+previous_application,DAYS_LAST_DUE,float32,39.7,2869,"-42.0, -392.0, 365243.0",
+previous_application,DAYS_TERMINATION,float32,39.7,2809,"-37.0, -387.0, 365243.0",
+previous_application,NFLAG_INSURED_ON_APPROVAL,float32,39.7,2,"0.0, 1.0",
+previous_application,SK_ID_CURR,int32,0.0,291057,"293189, 91587, 256489",Applicant / current loan ID (join key across tables)
+installments_payments,SK_ID_PREV,int32,0.0,549020,"1054186, 2452854, 1682318",ID of a previous Home Credit loan
+installments_payments,NUM_INSTALMENT_VERSION,float32,0.0,54,"1.0, 2.0, 0.0",
+installments_payments,NUM_INSTALMENT_NUMBER,int16,0.0,274,"6, 21, 2",
+installments_payments,DAYS_INSTALMENT,float32,0.0,2921,"-1180.0, -546.0, -1300.0",When the instalment was due (days before current application)
+installments_payments,DAYS_ENTRY_PAYMENT,float32,0.0,3028,"-1187.0, -552.0, -1307.0",When the instalment was actually paid
+installments_payments,AMT_INSTALMENT,float32,0.0,669939,"6948.36, 11302.605, 7374.51",Prescribed instalment amount
+installments_payments,AMT_PAYMENT,float32,0.0,717839,"6948.36, 11302.605, 7374.51",Amount actually paid
+installments_payments,SK_ID_CURR,int32,0.0,180733,"147397, 70226, 56266",Applicant / current loan ID (join key across tables)
+POS_CASH_balance,SK_ID_PREV,int32,0.0,800337,"1803195, 1215673, 1715348",ID of a previous Home Credit loan
+POS_CASH_balance,MONTHS_BALANCE,int8,0.0,96,"-31, -17, -21",Month relative to application (-1 = most recent month)
+POS_CASH_balance,CNT_INSTALMENT,float32,0.3,72,"48.0, 9.0, 36.0",
+POS_CASH_balance,CNT_INSTALMENT_FUTURE,float32,0.3,78,"45.0, 31.0, 35.0",
+POS_CASH_balance,NAME_CONTRACT_STATUS,category,0.0,9,"Active, Completed, Approved","Status of the previous application/contract (Approved, Refused, ...)"
+POS_CASH_balance,SK_DPD,int16,0.0,3358,"0, 6, 4",Days past due during the month
+POS_CASH_balance,SK_DPD_DEF,int16,0.0,1987,"0, 6, 4",Days past due with tolerance (small debts ignored)
+POS_CASH_balance,SK_ID_CURR,int32,0.0,289444,"185279, 140883, 272857",Applicant / current loan ID (join key across tables)
+credit_card_balance,SK_ID_PREV,int32,0.0,87452,"2582071, 1389973, 1891521",ID of a previous Home Credit loan
+credit_card_balance,MONTHS_BALANCE,int8,0.0,96,"-1, -82, -84",Month relative to application (-1 = most recent month)
+credit_card_balance,AMT_BALANCE,float32,0.0,1182264,"63975.555, 16809.21, 27577.89",Credit-card balance during the month
+credit_card_balance,AMT_CREDIT_LIMIT_ACTUAL,int32,0.0,167,"45000, 67500, 225000",Credit-card limit during the month
+credit_card_balance,AMT_DRAWINGS_ATM_CURRENT,float32,18.8,2095,"2250.0, 0.0, 24750.0",
+credit_card_balance,AMT_DRAWINGS_CURRENT,float32,0.0,159227,"2250.0, 0.0, 24750.0",
+credit_card_balance,AMT_DRAWINGS_OTHER_CURRENT,float32,18.8,1650,"0.0, 137700.0, 18720.0",
+credit_card_balance,AMT_DRAWINGS_POS_CURRENT,float32,18.8,143768,"0.0, 32563.756, 31899.914",
+credit_card_balance,AMT_INST_MIN_REGULARITY,float32,8.2,278880,"2250.0, 3375.0, 0.0",
+credit_card_balance,AMT_PAYMENT_CURRENT,float32,19.2,142261,"2250.0, 9000.0, 4500.0",
+credit_card_balance,AMT_PAYMENT_TOTAL_CURRENT,float32,0.0,156928,"2250.0, 9000.0, 4500.0",
+credit_card_balance,AMT_RECEIVABLE_PRINCIPAL,float32,0.0,1045413,"60175.08, 15488.685, 26125.02",
+credit_card_balance,AMT_RECIVABLE,float32,0.0,1174181,"64875.555, 16809.21, 27577.89",
+credit_card_balance,AMT_TOTAL_RECEIVABLE,float32,0.0,1174292,"64875.555, 16809.21, 27577.89",
+credit_card_balance,CNT_DRAWINGS_ATM_CURRENT,float32,18.8,44,"1.0, 0.0, 4.0",
+credit_card_balance,CNT_DRAWINGS_CURRENT,int16,0.0,127,"1, 0, 4",
+credit_card_balance,CNT_DRAWINGS_OTHER_CURRENT,float32,18.8,11,"0.0, 1.0, 3.0",
+credit_card_balance,CNT_DRAWINGS_POS_CURRENT,float32,18.8,132,"0.0, 6.0, 5.0",
+credit_card_balance,CNT_INSTALMENT_MATURE_CUM,float32,8.2,121,"69.0, 18.0, 16.0",
+credit_card_balance,NAME_CONTRACT_STATUS,category,0.0,7,"Active, Signed, Completed","Status of the previous application/contract (Approved, Refused, ...)"
+credit_card_balance,SK_DPD,int16,0.0,844,"0, 1, 7",Days past due during the month
+credit_card_balance,SK_DPD_DEF,int16,0.0,308,"0, 1, 7",Days past due with tolerance (small debts ignored)
+credit_card_balance,SK_ID_CURR,int32,0.0,86905,"87788, 5485, 286908",Applicant / current loan ID (join key across tables)

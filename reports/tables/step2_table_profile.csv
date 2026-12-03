@@ -1,0 +1,9 @@
+table,rows,columns,rows_dropped_on_load,unit_of_observation,time_period,applicants_covered,pct_cells_missing,memory_mb
+application_train,246009,122,0,"One loan application (SK_ID_CURR), with known outcome TARGET",Snapshot at application time (no calendar dates; all time fields are relative),246009.0,24.4,80.0
+application_test,61502,121,0,"One loan application (SK_ID_CURR), outcome unknown",Snapshot at application time (no calendar dates; all time fields are relative),61502.0,24.5,19.9
+bureau,1465325,17,0,One prior credit at another institution (SK_ID_BUREAU) per applicant,"DAYS_CREDIT: -2,922 to 0 days before application (~8.0 yrs)",263491.0,13.7,76.2
+bureau_balance,27299925,3,0,One month of one bureau credit (SK_ID_BUREAU x MONTHS_BALANCE),MONTHS_BALANCE: -96 to 0 months before application (~8.0 yrs),,0.0,163.8
+previous_application,1413701,37,0,One prior Home Credit application (SK_ID_PREV),"DAYS_DECISION: -2,922 to -1 days before application (~8.0 yrs)",291057.0,17.8,130.1
+installments_payments,7744757,8,1,One instalment payment on a prior Home Credit loan,"DAYS_INSTALMENT: -2,922 to -2 days before application (~8.0 yrs)",180733.0,0.0,232.3
+POS_CASH_balance,8543375,8,0,One month of one prior POS/cash loan (SK_ID_PREV x MONTHS_BALANCE),MONTHS_BALANCE: -96 to -1 months before application (~7.9 yrs),289444.0,0.1,188.0
+credit_card_balance,3227965,23,0,One month of one prior credit card (SK_ID_PREV x MONTHS_BALANCE),MONTHS_BALANCE: -96 to -1 months before application (~7.9 yrs),86905.0,6.4,258.2
