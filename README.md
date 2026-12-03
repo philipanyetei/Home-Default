@@ -6,6 +6,8 @@ An end-to-end data analytics project. It finds which loan applicants are likely 
 
 ![Risk deciles](reports/figures/11_risk_deciles_capture.png)
 
+→ Jump to the [interactive dashboard](#interactive-dashboard) screenshots.
+
 ## The five analytics steps
 
 | Step | Where | What |
@@ -42,6 +44,7 @@ Home-Default/
 │   ├── figures/             # PNG charts
 │   └── tables/              # CSV outputs of every analysis step
 ├── docs/                    # Data dictionary, known limitations
+│   └── images/dashboard/    #   dashboard screenshots used in this README
 ├── run_pipeline.py          # One command to reproduce everything
 └── requirements.txt
 ```
@@ -62,16 +65,38 @@ The data is the [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-
 
 > **Windows note:** `pandas` is pinned to 2.2.3. Smart App Control blocked the native DLLs of the newest pandas release on the development machine.
 
-## Dashboard
+## Interactive dashboard
 
-The dashboard has one filter row (contract type, gender, income type, education, age) that controls every view. It has seven tabs:
+The Streamlit and Plotly dashboard lets credit-risk teams work through the analysis themselves. One row of filters at the top controls every view: contract type, gender, income type, education and age. Every chart has a table view, and hovering shows exact values.
 
-- **Risk drivers:** default rate by score decile, a default-capture curve, and a ranking of which factors best separate defaulters from repayers
-- **Customer segments:** default rates by any two segment variables, with 95% confidence intervals and chi-square effect sizes
-- **Trends:** risk by age and job tenure, and prior applications over time
-- **Affordability:** default rate by payment-to-income and loan-to-income band, with distributions for repaid vs defaulted applicants
-- **Credit history:** default rate with and without each history warning sign
-- **Policy simulator:** pick a review cut-off and see defaults caught, the new default rate, and how many good customers would be affected
-- **Data quality:** missing values, source tables, the cleaning log, and known limitations
+### Portfolio overview
+![Dashboard header with portfolio filters and KPI cards](docs/images/dashboard/00_header_kpis.png)
+*The portfolio at a glance. Headline KPIs show the default rate, application and default volumes, median income and repayment burden. They recalculate as filters are applied, and show the change against the whole portfolio.*
 
-Every chart has a table view, and hover shows exact values.
+### 1 · Risk drivers
+![Risk drivers tab: default rate by external-score decile, default-capture curve and driver ranking](docs/images/dashboard/01_risk_drivers.png)
+*Where risk concentrates. Applicants are ranked by external credit score. The default rate falls from 22.8% in the riskiest decile to 2.0% in the safest, and the riskiest 20% account for 46% of all defaults. The ranking below shows which factors best separate defaulters from repayers.*
+
+### 2 · Customer segments
+![Customer segments tab: default rate by occupation and education with confidence intervals](docs/images/dashboard/02_customer_segments.png)
+*Who defaults more than average. Compare any two customer dimensions side by side. Highlighted segments sit at least 10% above the average, and error bars show 95% confidence intervals. The chi-square table below measures how strongly each variable relates to default.*
+
+### 3 · Trends
+![Trends tab: default rate by age and job tenure, and prior applications over time](docs/images/dashboard/03_trends.png)
+*How risk changes over the customer life cycle. Default risk falls steadily with age and with time in the current job. Applicants also borrow more, and are refused more often, in the two years before they apply.*
+
+### 4 · Affordability
+![Affordability tab: default rate by payment-to-income and loan-to-income bands, with distributions](docs/images/dashboard/04_affordability.png)
+*Testing the affordability assumption. Repayment-to-income and loan-to-income ratios move default risk only modestly, and risk peaks in the middle of the range. Distributions compare repaid and defaulted applicants directly.*
+
+### 5 · Credit history
+![Credit history tab: default rate with and without each credit-history warning sign](docs/images/dashboard/05_credit_history.png)
+*Past behaviour as an early warning. Overdue debt elsewhere today doubles default risk. Frequent late instalments, an earlier refusal and past bureau delinquency each add about 1.4–1.5×.*
+
+### 6 · Policy simulator
+![Policy simulator tab: review threshold slider with defaults caught and resulting default rate](docs/images/dashboard/06_policy_simulator.png)
+*A decision tool for underwriting. Choose what share of the riskiest applicants to review or decline. The simulator shows the trade-off: defaults caught, the default rate of the approved book, and how many good customers would be affected. Underneath it sits the proposed four-tier approval policy.*
+
+### 7 · Data quality
+![Data quality tab: missing values, source tables and cleaning log](docs/images/dashboard/07_data_quality.png)
+*Transparency and auditability. This tab profiles missing values, summarises the eight source tables and lists every cleaning decision, so each figure in the dashboard can be traced back to the data.*

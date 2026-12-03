@@ -276,7 +276,7 @@ with tabs[0]:
 
 # --- 2. Segments -------------------------------------------------------------------------------------
 with tabs[1]:
-    insight("Orange segments default at least 10% more often than the filtered average. Error bars are 95% confidence "
+    insight("Highlighted (indigo) segments default at least 10% more often than the filtered average. Error bars are 95% confidence "
             "intervals - wide bars mean small groups, so treat them with caution.")
     seg_opts = {label(c): c for c in A.SEGMENTS}
     c1, c2 = st.columns(2)
@@ -441,8 +441,8 @@ with tabs[5]:
 
 # --- 7. Data quality ---------------------------------------------------------------------------------------
 with tabs[6]:
-    insight("Every cleaning decision is logged. Raw data is never modified; cleaned and enriched data is written to "
-            "<code>data/processed/</code>.")
+    insight("<b>Data quality and governance.</b> All cleaning steps are fully documented and auditable, "
+            "and the original source data remains unaltered.")
     c1, c2 = st.columns([1.2, 1])
     miss = load_table("step3_missing_before").head(20).iloc[::-1]
     fig = go.Figure(go.Bar(x=miss.pct_missing / 100, y=miss.column, orientation="h", width=0.6,
